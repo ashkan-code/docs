@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kling": {
+      "command": "npx",
+      "args": ["-y", "mcp-kling"],
+      "env": {
+        "KLING_ACCESS_KEY": "AKQyTLH9mPnNrnQmaMTYKAeYfrpKeLkg",
+        "KLING_SECRET_KEY": "fmaTQPkPEGgEbthBrQNhgdBJkkAYtALK"
+      }
+    }
+  }
+}
