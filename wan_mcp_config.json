@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wan-video": {
+      "command": "python3",
+      "args": ["/home/user/wan_mcp_server.py"],
+      "env": {
+        "REPLICATE_API_TOKEN": "YOUR_REPLICATE_API_TOKEN_HERE"
+      }
+    }
+  }
+}
