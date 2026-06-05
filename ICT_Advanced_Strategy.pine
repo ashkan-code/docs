@@ -1,0 +1,342 @@
+// ============================================================
+// ICT Advanced Strategy - Pine Script v5
+// Inner Circle Trader: Market Structure, Order Blocks,
+// Fair Value Gaps, Liquidity Sweeps, Kill Zones
+// دارای قابلیت سیگنال‌دهی و بکتست
+// ============================================================
+
+//@version=5
+strategy(
+     title             = "ICT Advanced Strategy",
+     shorttitle        = "ICT Adv",
+     overlay           = true,
+     initial_capital   = 10000,
+     default_qty_type  = strategy.percent_of_equity,
+     default_qty_value = 10,
+     commission_type   = strategy.commission.percent,
+     commission_value  = 0.05,
+     slippage          = 2,
+     max_bars_back     = 500
+ )
+
+// ============================================================
+// INPUTS
+// ============================================================
+
+grp_ms   = "Market Structure"
+grp_ob   = "Order Blocks"
+grp_fvg  = "Fair Value Gaps"
+grp_liq  = "Liquidity"
+grp_kz   = "Kill Zones"
+grp_sig  = "Signal & Filter"
+grp_risk = "Risk Management"
+
+// --- Market Structure ---
+msPeriod     = input.int(10, "Swing Lookback",          group=grp_ms, minval=3, maxval=50)
+showBOS      = input.bool(true,  "Show BOS Labels",    group=grp_ms)
+showCHoCH    = input.bool(true,  "Show CHoCH Labels",  group=grp_ms)
+
+// --- Order Blocks ---
+showOB       = input.bool(true,  "Show Order Blocks",      group=grp_ob)
+obLookback   = input.int(20,  "OB Lookback Bars",          group=grp_ob, minval=5, maxval=100)
+obMitigated  = input.bool(true,  "Hide Mitigated OBs",     group=grp_ob)
+
+// --- Fair Value Gaps ---
+showFVG      = input.bool(true,  "Show Fair Value Gaps",   group=grp_fvg)
+fvgThresh    = input.float(0.0,  "Min FVG Size (ATR %)",   group=grp_fvg, minval=0.0, step=0.1)
+hideFilled   = input.bool(true,  "Hide Filled FVGs",       group=grp_fvg)
+
+// --- Liquidity ---
+showLiqLines = input.bool(true,  "Show Liquidity Lines",   group=grp_liq)
+liqPeriod    = input.int(20,  "Liquidity Period",          group=grp_liq, minval=5, maxval=100)
+
+// --- Kill Zones (UTC) ---
+showKZ       = input.bool(true,  "Show Kill Zones",        group=grp_kz)
+asiaOpen     = input.int(0,   "Asia Open  (UTC hour)",     group=grp_kz, minval=0, maxval=23)
+asiaClose    = input.int(3,   "Asia Close (UTC hour)",     group=grp_kz, minval=0, maxval=23)
+londonOpen   = input.int(7,   "London Open  (UTC hour)",  group=grp_kz, minval=0, maxval=23)
+londonClose  = input.int(10,  "London Close (UTC hour)",  group=grp_kz, minval=0, maxval=23)
+nyOpen       = input.int(13,  "NY Open  (UTC hour)",      group=grp_kz, minval=0, maxval=23)
+nyClose      = input.int(16,  "NY Close (UTC hour)",      group=grp_kz, minval=0, maxval=23)
+
+// --- Signal & Filter ---
+entryOB      = input.bool(true,  "Entry: Price returns to OB",    group=grp_sig)
+entryFVG     = input.bool(true,  "Entry: Price returns to FVG",   group=grp_sig)
+filterKZ     = input.bool(true,  "Only trade inside Kill Zones",  group=grp_sig)
+filterTrend  = input.bool(true,  "Filter by Market Structure",    group=grp_sig)
+
+// --- Risk Management ---
+slPct        = input.float(1.0,  "Stop Loss %",    group=grp_risk, minval=0.1, step=0.1)
+tpRatio      = input.float(2.0,  "TP / SL Ratio",  group=grp_risk, minval=0.5, step=0.1)
+
+// ============================================================
+// UTILITIES
+// ============================================================
+
+atr14 = ta.atr(14)
+
+inSession(openH, closeH) =>
+    h = hour(time, "UTC")
+    h >= openH and h < closeH
+
+// ============================================================
+// MARKET STRUCTURE  (Swing High / Low → BOS / CHoCH)
+// ============================================================
+
+swingHigh = ta.pivothigh(high, msPeriod, msPeriod)
+swingLow  = ta.pivotlow (low,  msPeriod, msPeriod)
+
+var float lastSwingHigh = na
+var float lastSwingLow  = na
+var bool  bullishMS     = true   // true = uptrend
+
+if not na(swingHigh)
+    lastSwingHigh := swingHigh
+if not na(swingLow)
+    lastSwingLow  := swingLow
+
+// BOS (Break of Structure) – trend continuation
+bosUp   = bullishMS  and ta.crossover (close, lastSwingHigh)
+bosDown = not bullishMS and ta.crossunder(close, lastSwingLow)
+
+// CHoCH (Change of Character) – trend reversal
+chochUp   = not bullishMS and ta.crossover (close, lastSwingHigh)
+chochDown = bullishMS  and ta.crossunder(close, lastSwingLow)
+
+if bosUp or chochUp
+    bullishMS := true
+if bosDown or chochDown
+    bullishMS := false
+
+if showBOS
+    if bosUp
+        label.new(bar_index, low  - atr14, "BOS ▲", color=color.new(color.teal,  10), textcolor=color.white, style=label.style_label_up,   size=size.tiny)
+    if bosDown
+        label.new(bar_index, high + atr14, "BOS ▼", color=color.new(color.red,   10), textcolor=color.white, style=label.style_label_down, size=size.tiny)
+
+if showCHoCH
+    if chochUp
+        label.new(bar_index, low  - atr14, "CHoCH ▲", color=color.new(color.lime,   10), textcolor=color.black, style=label.style_label_up,   size=size.tiny)
+    if chochDown
+        label.new(bar_index, high + atr14, "CHoCH ▼", color=color.new(color.orange, 10), textcolor=color.black, style=label.style_label_down, size=size.tiny)
+
+// ============================================================
+// FAIR VALUE GAPS (FVG)
+// ============================================================
+
+fvgMinSize = atr14 * fvgThresh / 100.0
+
+bullFVG = low[0] > high[2] and (low[0] - high[2]) >= fvgMinSize
+bearFVG = high[0] < low[2] and (low[2] - high[0]) >= fvgMinSize
+
+var fvgTop   = array.new_float()
+var fvgBot   = array.new_float()
+var fvgBull  = array.new_bool()
+var fvgFilled = array.new_bool()
+
+if bullFVG
+    array.push(fvgTop,    low[0])
+    array.push(fvgBot,    high[2])
+    array.push(fvgBull,   true)
+    array.push(fvgFilled, false)
+
+if bearFVG
+    array.push(fvgTop,    low[2])
+    array.push(fvgBot,    high[0])
+    array.push(fvgBull,   false)
+    array.push(fvgFilled, false)
+
+// Mark filled FVGs
+if array.size(fvgTop) > 0
+    for i = 0 to array.size(fvgTop) - 1
+        if not array.get(fvgFilled, i)
+            t = array.get(fvgTop, i)
+            b = array.get(fvgBot, i)
+            if (close >= b and close <= t)
+                array.set(fvgFilled, i, true)
+
+// Draw FVGs (last 5)
+if showFVG and barstate.islast
+    maxDraw = math.min(array.size(fvgTop), 5)
+    for i = array.size(fvgTop) - maxDraw to array.size(fvgTop) - 1
+        filled = array.get(fvgFilled, i)
+        if not (hideFilled and filled)
+            isBull = array.get(fvgBull, i)
+            t = array.get(fvgTop, i)
+            b = array.get(fvgBot, i)
+            col = isBull ? color.new(color.teal, 80) : color.new(color.red, 80)
+            box.new(bar_index - 30, t, bar_index, b, bgcolor=col, border_color=color.new(col, 40))
+
+// ============================================================
+// ORDER BLOCKS (OB)
+// ============================================================
+
+bullOB_high = ta.pivothigh(high, obLookback, obLookback)
+bullOB_low  = ta.pivotlow (low,  obLookback, obLookback)
+
+var obTopArr   = array.new_float()
+var obBotArr   = array.new_float()
+var obIsBull   = array.new_bool()
+var obMit      = array.new_bool()
+
+if not na(bullOB_high)
+    array.push(obTopArr, high[obLookback])
+    array.push(obBotArr, low [obLookback])
+    array.push(obIsBull, false)
+    array.push(obMit,    false)
+
+if not na(bullOB_low)
+    array.push(obTopArr, high[obLookback])
+    array.push(obBotArr, low [obLookback])
+    array.push(obIsBull, true)
+    array.push(obMit,    false)
+
+if array.size(obTopArr) > 0
+    for i = 0 to array.size(obTopArr) - 1
+        if not array.get(obMit, i)
+            t = array.get(obTopArr, i)
+            b = array.get(obBotArr, i)
+            if close < b or close > t
+                array.set(obMit, i, true)
+
+if showOB and barstate.islast
+    maxOB = math.min(array.size(obTopArr), 5)
+    for i = array.size(obTopArr) - maxOB to array.size(obTopArr) - 1
+        mit = array.get(obMit, i)
+        if not (obMitigated and mit)
+            isBull = array.get(obIsBull, i)
+            t = array.get(obTopArr, i)
+            b = array.get(obBotArr, i)
+            col = isBull ? color.new(color.blue, 75) : color.new(color.purple, 75)
+            box.new(bar_index - obLookback, t, bar_index, b, bgcolor=col, border_color=color.new(col, 30))
+
+// ============================================================
+// LIQUIDITY LEVELS (Swing High/Low sweep detection)
+// ============================================================
+
+liqHigh = ta.highest(high, liqPeriod)[1]
+liqLow  = ta.lowest (low,  liqPeriod)[1]
+
+buySideLiqSweep  = high > liqHigh and close < liqHigh   // Swept BSL, closed back below
+sellSideLiqSweep = low  < liqLow  and close > liqLow    // Swept SSL, closed back above
+
+if showLiqLines
+    if buySideLiqSweep
+        line.new(bar_index - 1, liqHigh, bar_index, liqHigh, color=color.new(color.orange, 0), width=1, style=line.style_dashed)
+    if sellSideLiqSweep
+        line.new(bar_index - 1, liqLow,  bar_index, liqLow,  color=color.new(color.yellow, 0), width=1, style=line.style_dashed)
+
+// ============================================================
+// KILL ZONES
+// ============================================================
+
+inAsia   = inSession(asiaOpen,   asiaClose)
+inLondon = inSession(londonOpen, londonClose)
+inNY     = inSession(nyOpen,     nyClose)
+inAnyKZ  = inAsia or inLondon or inNY
+
+kzColor(s) =>
+    s == "asia"   ? color.new(color.purple, 88) :
+     s == "london" ? color.new(color.blue,   88) :
+                     color.new(color.orange,  88)
+
+bgcolor(inAsia   and showKZ ? kzColor("asia")   : na, title="Asia KZ")
+bgcolor(inLondon and showKZ ? kzColor("london")  : na, title="London KZ")
+bgcolor(inNY     and showKZ ? kzColor("NY")      : na, title="NY KZ")
+
+// ============================================================
+// SIGNAL LOGIC
+// ============================================================
+
+// --- Condition: Price touches an active OB zone ---
+inBullOB = false
+inBearOB = false
+if array.size(obTopArr) > 0
+    for i = 0 to array.size(obTopArr) - 1
+        if not array.get(obMit, i)
+            t  = array.get(obTopArr, i)
+            b  = array.get(obBotArr, i)
+            ib = array.get(obIsBull, i)
+            if close >= b and close <= t
+                if ib
+                    inBullOB := true
+                else
+                    inBearOB := true
+
+// --- Condition: Price touches an active FVG zone ---
+inBullFVG = false
+inBearFVG = false
+if array.size(fvgTop) > 0
+    for i = 0 to array.size(fvgTop) - 1
+        if not array.get(fvgFilled, i)
+            t  = array.get(fvgTop, i)
+            b  = array.get(fvgBot, i)
+            ib = array.get(fvgBull, i)
+            if close >= b and close <= t
+                if ib
+                    inBullFVG := true
+                else
+                    inBearFVG := true
+
+kzOk     = not filterKZ or inAnyKZ
+trendOk  = filterTrend
+
+// Long: Bullish MS + Sell-side liquidity swept + price in Bull OB or Bull FVG
+longCond = trendOk and bullishMS and sellSideLiqSweep and
+           ((entryOB and inBullOB) or (entryFVG and inBullFVG)) and kzOk
+
+// Short: Bearish MS + Buy-side liquidity swept + price in Bear OB or Bear FVG
+shortCond = trendOk and not bullishMS and buySideLiqSweep and
+            ((entryOB and inBearOB) or (entryFVG and inBearFVG)) and kzOk
+
+// ============================================================
+// STRATEGY ENTRIES & EXITS
+// ============================================================
+
+if longCond and strategy.position_size == 0
+    sl  = close * (1 - slPct / 100)
+    tp  = close * (1 + slPct / 100 * tpRatio)
+    strategy.entry("Long", strategy.long)
+    strategy.exit("Long Exit", "Long", stop=sl, limit=tp)
+
+if shortCond and strategy.position_size == 0
+    sl  = close * (1 + slPct / 100)
+    tp  = close * (1 - slPct / 100 * tpRatio)
+    strategy.entry("Short", strategy.short)
+    strategy.exit("Short Exit", "Short", stop=sl, limit=tp)
+
+// ============================================================
+// SIGNAL ARROWS (VISUAL)
+// ============================================================
+
+plotshape(longCond,  title="Long Signal",  style=shape.triangleup,   location=location.belowbar, color=color.new(color.lime,   0), size=size.normal, text="LONG")
+plotshape(shortCond, title="Short Signal", style=shape.triangledown, location=location.abovebar, color=color.new(color.red,    0), size=size.normal, text="SHORT")
+
+// ============================================================
+// ALERTS
+// ============================================================
+
+alertcondition(longCond,  title="ICT Long Signal",  message="[ICT Advanced] Long Signal fired — check OB/FVG + Liquidity Sweep")
+alertcondition(shortCond, title="ICT Short Signal", message="[ICT Advanced] Short Signal fired — check OB/FVG + Liquidity Sweep")
+
+// ============================================================
+// INFO TABLE
+// ============================================================
+
+var table infoTbl = table.new(position.top_right, 2, 7, bgcolor=color.new(color.black, 70), frame_color=color.gray, frame_width=1, border_color=color.gray, border_width=1)
+
+if barstate.islast
+    table.cell(infoTbl, 0, 0, "ICT Advanced",     text_color=color.white,  text_size=size.small, bgcolor=color.new(color.blue, 50))
+    table.cell(infoTbl, 1, 0, "",                  text_color=color.white,  text_size=size.small, bgcolor=color.new(color.blue, 50))
+    table.cell(infoTbl, 0, 1, "Trend",             text_color=color.silver, text_size=size.small)
+    table.cell(infoTbl, 1, 1, bullishMS ? "Bullish ▲" : "Bearish ▼", text_color=bullishMS ? color.lime : color.red, text_size=size.small)
+    table.cell(infoTbl, 0, 2, "Kill Zone",         text_color=color.silver, text_size=size.small)
+    table.cell(infoTbl, 1, 2, inAsia ? "Asia" : inLondon ? "London" : inNY ? "New York" : "—", text_color=inAnyKZ ? color.yellow : color.gray, text_size=size.small)
+    table.cell(infoTbl, 0, 3, "BSL Sweep",        text_color=color.silver, text_size=size.small)
+    table.cell(infoTbl, 1, 3, buySideLiqSweep  ? "YES" : "—", text_color=buySideLiqSweep  ? color.orange : color.gray, text_size=size.small)
+    table.cell(infoTbl, 0, 4, "SSL Sweep",        text_color=color.silver, text_size=size.small)
+    table.cell(infoTbl, 1, 4, sellSideLiqSweep ? "YES" : "—", text_color=sellSideLiqSweep ? color.teal   : color.gray, text_size=size.small)
+    table.cell(infoTbl, 0, 5, "In Bull OB/FVG",  text_color=color.silver, text_size=size.small)
+    table.cell(infoTbl, 1, 5, (inBullOB or inBullFVG) ? "YES" : "—", text_color=(inBullOB or inBullFVG) ? color.lime : color.gray, text_size=size.small)
+    table.cell(infoTbl, 0, 6, "In Bear OB/FVG",  text_color=color.silver, text_size=size.small)
+    table.cell(infoTbl, 1, 6, (inBearOB or inBearFVG) ? "YES" : "—", text_color=(inBearOB or inBearFVG) ? color.red  : color.gray, text_size=size.small)
