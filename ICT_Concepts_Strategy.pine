@@ -1098,9 +1098,7 @@ if bFVG_DN.size() > 0
                 inBearFVG := true
 
 // — Liquidity sweep detection —
-// Buyside liquidity taken (price swept above then closed below)
 bslTaken = b_liq_B.size() > 0 and b_liq_B.get(0).brokenBtm and not b_liq_B.get(0).broken
-// Sellside liquidity taken (price swept below then closed above)
 sslTaken = b_liq_S.size() > 0 and b_liq_S.get(0).brokenTop and not b_liq_S.get(0).broken
 
 // — Assemble entry conditions —
@@ -1123,7 +1121,7 @@ slDist(isLong) =>
     switch slMode
         'ATR'     => atr14 * slAtr
         'Percent' => close * slPct / 100
-        =>  // SwingHL
+        =>
             isLong ? close - ta.lowest(low, length) : ta.highest(high, length) - close
 
 if longSignal and strategy.position_size == 0
