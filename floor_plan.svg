@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" font-family="Arial, sans-serif">
+
+  <!-- ===== FLOOR 1 ===== -->
+  <g transform="translate(30, 30)">
+    <text x="380" y="18" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">طبقه اول — +4.00</text>
+
+    <!-- Outer wall -->
+    <rect x="60" y="30" width="720" height="480" fill="#f9f9f9" stroke="#000" stroke-width="4"/>
+
+    <!-- Grid lines (light) -->
+    <line x1="60" y1="30" x2="60" y2="510" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="312" y1="30" x2="312" y2="510" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="780" y1="30" x2="780" y2="510" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="60" y1="30" x2="780" y2="30" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="60" y1="196" x2="780" y2="196" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="60" y1="330" x2="780" y2="330" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="60" y1="510" x2="780" y2="510" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+    <!-- Grid labels -->
+    <text x="60" y="25" text-anchor="middle" font-size="12" fill="#555">A</text>
+    <text x="312" y="25" text-anchor="middle" font-size="12" fill="#555">B</text>
+    <text x="780" y="25" text-anchor="middle" font-size="12" fill="#555">C</text>
+    <text x="50" y="35" text-anchor="end" font-size="12" fill="#555">1</text>
+    <text x="50" y="200" text-anchor="end" font-size="12" fill="#555">2</text>
+    <text x="50" y="334" text-anchor="end" font-size="12" fill="#555">3</text>
+    <text x="50" y="514" text-anchor="end" font-size="12" fill="#555">4</text>
+
+    <!-- ===== ROOMS FLOOR 1 ===== -->
+
+    <!-- Staircase top-left (straight) -->
+    <rect x="60" y="30" width="252" height="166" fill="#e8e8e8" stroke="#000" stroke-width="2"/>
+    <text x="186" y="85" text-anchor="middle" font-size="11" fill="#333">پله</text>
+    <!-- stair lines -->
+    <line x1="80" y1="60" x2="290" y2="60" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="80" x2="290" y2="80" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="100" x2="290" y2="100" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="120" x2="290" y2="120" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="140" x2="290" y2="140" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="160" x2="290" y2="160" stroke="#666" stroke-width="1"/>
+
+    <!-- Guest room (اتاق مهمان) top-center -->
+    <rect x="312" y="30" width="270" height="166" fill="#fff7e6" stroke="#000" stroke-width="2"/>
+    <text x="447" y="110" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">اتاق مهمان</text>
+    <!-- bed symbol -->
+    <rect x="380" y="55" width="80" height="50" fill="#ddd" stroke="#999" stroke-width="1" rx="4"/>
+    <ellipse cx="420" cy="60" rx="18" ry="12" fill="#bbb"/>
+
+    <!-- Bathroom top-right -->
+    <rect x="582" y="30" width="198" height="100" fill="#e6f0ff" stroke="#000" stroke-width="2"/>
+    <text x="681" y="70" text-anchor="middle" font-size="11" fill="#333">حمام</text>
+    <!-- tub symbol -->
+    <rect x="600" y="45" width="60" height="35" fill="#c8dcf0" stroke="#888" stroke-width="1" rx="6"/>
+    <!-- toilet symbol -->
+    <ellipse cx="720" cy="63" rx="18" ry="22" fill="#c8dcf0" stroke="#888" stroke-width="1"/>
+
+    <!-- Toilet (توالت) below bathroom top-right -->
+    <rect x="582" y="130" width="198" height="66" fill="#e6f0ff" stroke="#000" stroke-width="2"/>
+    <text x="681" y="165" text-anchor="middle" font-size="11" fill="#333">توالت</text>
+
+    <!-- Toilet left side (توالت کتیف zone) -->
+    <rect x="60" y="196" width="252" height="80" fill="#e6ffe6" stroke="#000" stroke-width="2"/>
+    <text x="186" y="240" text-anchor="middle" font-size="11" fill="#333">توالت</text>
+
+    <!-- Service Kitchen (آشپزخانه کتیف) -->
+    <rect x="60" y="276" width="252" height="107" fill="#fff0e0" stroke="#000" stroke-width="2"/>
+    <text x="186" y="320" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">آشپزخانه کتیف</text>
+    <!-- counter -->
+    <rect x="70" y="286" width="232" height="20" fill="#ddc" stroke="#999" stroke-width="1"/>
+
+    <!-- Main Kitchen (آشپزخانه) -->
+    <rect x="60" y="383" width="252" height="127" fill="#fff0e0" stroke="#000" stroke-width="2"/>
+    <text x="186" y="450" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">آشپزخانه</text>
+    <!-- counters -->
+    <rect x="70" y="393" width="232" height="20" fill="#ddc" stroke="#999" stroke-width="1"/>
+    <rect x="70" y="480" width="232" height="20" fill="#ddc" stroke="#999" stroke-width="1"/>
+
+    <!-- Spiral staircase (راه‌پله گرد) -->
+    <circle cx="690" cy="270" r="60" fill="#e8e8e8" stroke="#000" stroke-width="2"/>
+    <circle cx="690" cy="270" r="10" fill="#fff" stroke="#888" stroke-width="1"/>
+    <path d="M690,270 L750,270" stroke="#888" stroke-width="1"/>
+    <path d="M690,270 L720,218" stroke="#888" stroke-width="1"/>
+    <path d="M690,270 L642,218" stroke="#888" stroke-width="1"/>
+    <path d="M690,270 L630,270" stroke="#888" stroke-width="1"/>
+    <text x="690" y="345" text-anchor="middle" font-size="10" fill="#555">راه‌پله گرد</text>
+
+    <!-- Living/Reception (پذیرایی) -->
+    <rect x="312" y="196" width="330" height="314" fill="#fffbe6" stroke="#000" stroke-width="2"/>
+    <text x="477" y="360" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">پذیرایی</text>
+    <!-- sofa L-shape -->
+    <rect x="580" y="380" width="50" height="110" fill="#c8b8a0" stroke="#888" stroke-width="1" rx="4"/>
+    <rect x="420" y="460" width="160" height="40" fill="#c8b8a0" stroke="#888" stroke-width="1" rx="4"/>
+    <!-- coffee table -->
+    <rect x="450" y="380" width="80" height="60" fill="#e0d0b8" stroke="#999" stroke-width="1"/>
+    <!-- TV unit -->
+    <rect x="320" y="380" width="100" height="30" fill="#bbb" stroke="#888" stroke-width="1"/>
+
+    <!-- Dimension labels -->
+    <text x="420" y="525" text-anchor="middle" font-size="10" fill="#888">11.98 m</text>
+    <text x="18" y="280" text-anchor="middle" font-size="10" fill="#888" transform="rotate(-90,18,280)">13.35 m</text>
+  </g>
+
+  <!-- ===== FLOOR 2 ===== -->
+  <g transform="translate(30, 590)">
+    <text x="380" y="18" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">طبقه دوم — +7.50</text>
+
+    <!-- Outer wall -->
+    <rect x="60" y="30" width="720" height="480" fill="#f9f9f9" stroke="#000" stroke-width="4"/>
+
+    <!-- Grid lines -->
+    <line x1="60" y1="30" x2="60" y2="510" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="312" y1="30" x2="312" y2="510" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="780" y1="30" x2="780" y2="510" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="60" y1="196" x2="780" y2="196" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="60" y1="330" x2="780" y2="330" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="60" y1="510" x2="780" y2="510" stroke="#aaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+    <!-- Grid labels -->
+    <text x="60" y="25" text-anchor="middle" font-size="12" fill="#555">A</text>
+    <text x="312" y="25" text-anchor="middle" font-size="12" fill="#555">B</text>
+    <text x="780" y="25" text-anchor="middle" font-size="12" fill="#555">C</text>
+    <text x="50" y="35" text-anchor="end" font-size="12" fill="#555">1</text>
+    <text x="50" y="200" text-anchor="end" font-size="12" fill="#555">2</text>
+    <text x="50" y="334" text-anchor="end" font-size="12" fill="#555">3</text>
+    <text x="50" y="514" text-anchor="end" font-size="12" fill="#555">4</text>
+
+    <!-- Staircase top-left (same position) -->
+    <rect x="60" y="30" width="252" height="166" fill="#e8e8e8" stroke="#000" stroke-width="2"/>
+    <text x="186" y="85" text-anchor="middle" font-size="11" fill="#333">پله</text>
+    <line x1="80" y1="60" x2="290" y2="60" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="80" x2="290" y2="80" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="100" x2="290" y2="100" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="120" x2="290" y2="120" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="140" x2="290" y2="140" stroke="#666" stroke-width="1"/>
+    <line x1="80" y1="160" x2="290" y2="160" stroke="#666" stroke-width="1"/>
+
+    <!-- Bathroom top-right (حمام) -->
+    <rect x="312" y="30" width="330" height="110" fill="#e6f0ff" stroke="#000" stroke-width="2"/>
+    <text x="477" y="80" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">حمام</text>
+    <rect x="340" y="45" width="70" height="40" fill="#c8dcf0" stroke="#888" stroke-width="1" rx="6"/>
+
+    <!-- Toilet top-right corner -->
+    <rect x="642" y="30" width="138" height="110" fill="#e6f0ff" stroke="#000" stroke-width="2"/>
+    <text x="711" y="80" text-anchor="middle" font-size="11" fill="#333">توالت</text>
+    <ellipse cx="711" cy="75" rx="20" ry="25" fill="#c8dcf0" stroke="#888" stroke-width="1"/>
+
+    <!-- Bedroom 1 (خواب) left-middle -->
+    <rect x="60" y="196" width="252" height="200" fill="#fff0f0" stroke="#000" stroke-width="2"/>
+    <text x="186" y="295" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">خواب</text>
+    <!-- double bed -->
+    <rect x="90" y="220" width="100" height="70" fill="#f0c8c8" stroke="#999" stroke-width="1" rx="4"/>
+    <ellipse cx="95" cy="228" rx="12" ry="10" fill="#e0a0a0"/>
+    <ellipse cx="185" cy="228" rx="12" ry="10" fill="#e0a0a0"/>
+
+    <!-- Private sitting (نشیمن خصوصی) center -->
+    <rect x="312" y="140" width="330" height="190" fill="#f5ffe6" stroke="#000" stroke-width="2"/>
+    <text x="477" y="230" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">نشیمن خصوصی</text>
+    <!-- small sofa -->
+    <rect x="350" y="245" width="120" height="40" fill="#b8d0a0" stroke="#888" stroke-width="1" rx="4"/>
+    <rect x="490" y="245" width="120" height="40" fill="#b8d0a0" stroke="#888" stroke-width="1" rx="4"/>
+
+    <!-- Spiral staircase floor 2 -->
+    <circle cx="690" cy="270" r="60" fill="#e8e8e8" stroke="#000" stroke-width="2"/>
+    <circle cx="690" cy="270" r="10" fill="#fff" stroke="#888" stroke-width="1"/>
+    <path d="M690,270 L750,270" stroke="#888" stroke-width="1"/>
+    <path d="M690,270 L720,218" stroke="#888" stroke-width="1"/>
+    <path d="M690,270 L642,218" stroke="#888" stroke-width="1"/>
+    <text x="690" y="345" text-anchor="middle" font-size="10" fill="#555">راه‌پله گرد</text>
+
+    <!-- Master Bedroom (خواب مستر) bottom-left -->
+    <rect x="60" y="396" width="252" height="114" fill="#ffe6f0" stroke="#000" stroke-width="2.5"/>
+    <text x="186" y="450" text-anchor="middle" font-size="12" font-weight="bold" fill="#b00040">خواب مستر</text>
+    <rect x="90" y="408" width="110" height="70" fill="#f5b8d0" stroke="#999" stroke-width="1" rx="4"/>
+    <ellipse cx="95" cy="418" rx="14" ry="12" fill="#e890b8"/>
+    <ellipse cx="195" cy="418" rx="14" ry="12" fill="#e890b8"/>
+
+    <!-- Closet (کلوزت) bottom-center -->
+    <rect x="312" y="396" width="210" height="114" fill="#f0ece0" stroke="#000" stroke-width="2"/>
+    <text x="417" y="456" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">کلوزت</text>
+    <!-- closet lines -->
+    <line x1="360" y1="410" x2="360" y2="500" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+    <line x1="420" y1="410" x2="420" y2="500" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+    <line x1="480" y1="410" x2="480" y2="500" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+
+    <!-- Bedroom 3 (خواب) bottom-right -->
+    <rect x="522" y="396" width="258" height="114" fill="#fff0f0" stroke="#000" stroke-width="2"/>
+    <text x="651" y="450" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">خواب</text>
+    <rect x="560" y="408" width="100" height="70" fill="#f0c8c8" stroke="#999" stroke-width="1" rx="4"/>
+    <ellipse cx="565" cy="418" rx="12" ry="10" fill="#e0a0a0"/>
+    <ellipse cx="655" cy="418" rx="12" ry="10" fill="#e0a0a0"/>
+
+  </g>
+
+</svg>
