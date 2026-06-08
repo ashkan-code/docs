@@ -1,0 +1,479 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1500" font-family="'Arial', sans-serif" direction="rtl">
+
+  <!-- ======== BACKGROUND ======== -->
+  <rect width="1100" height="1500" fill="#fafaf8"/>
+
+  <!-- ======== TITLE ======== -->
+  <rect x="0" y="0" width="1100" height="50" fill="#1a1a2e"/>
+  <text x="550" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#e8d5a3" direction="rtl">طراحی داخلی — طبقه اول دوبلکس | سبک: مدرن کانتمپوراری گرم</text>
+
+  <!-- ======================================================= -->
+  <!-- SECTION 1: FURNISHED FLOOR PLAN (1:50 scale) -->
+  <!-- ======================================================= -->
+  <text x="55" y="72" font-size="13" font-weight="bold" fill="#1a1a2e">پلان فرنیچر اسکیل‌دار — مقیاس 1:50 | ورودی از پایین، مسیر حرکت: راست</text>
+  <text x="55" y="88" font-size="10" fill="#888">هر 10 پیکسل = 0.5 متر واقعی</text>
+
+  <g transform="translate(55, 100)">
+
+    <!-- Scale bar -->
+    <rect x="0" y="0" width="40" height="6" fill="#1a1a2e"/>
+    <rect x="40" y="0" width="40" height="6" fill="#fff" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="80" y="0" width="40" height="6" fill="#1a1a2e"/>
+    <text x="0" y="18" font-size="8" fill="#555">0</text>
+    <text x="38" y="18" font-size="8" fill="#555">1m</text>
+    <text x="78" y="18" font-size="8" fill="#555">2m</text>
+    <text x="118" y="18" font-size="8" fill="#555">3m</text>
+
+    <!-- Outer walls (11.98m × 13.35m @ 20px/m) -->
+    <!-- 11.98m = 240px, 13.35m = 267px -->
+    <g transform="translate(0, 25)">
+
+      <!-- FLOOR (warm oak color) -->
+      <rect x="20" y="0" width="500" height="560" fill="#f0e8d8"/>
+
+      <!-- Outer walls thick -->
+      <rect x="20" y="0" width="500" height="560" fill="none" stroke="#1a1a2e" stroke-width="8"/>
+
+      <!-- ---- INTERNAL WALLS ---- -->
+      <!-- Vertical wall A-B divider (kitchen zone from living) x=20+176=196 -->
+      <rect x="196" y="0" width="6" height="350" fill="#1a1a2e"/>
+      <!-- Horizontal wall row 1-2 (اتاق مهمان bottom) y=0+116=116 -->
+      <rect x="196" y="116" width="324" height="6" fill="#1a1a2e"/>
+      <!-- Bathroom wall -->
+      <rect x="380" y="0" width="6" height="116" fill="#1a1a2e"/>
+      <!-- Toilet divider -->
+      <rect x="380" y="60" width="140" height="6" fill="#1a1a2e"/>
+
+      <!-- Kitchen internal walls -->
+      <rect x="20" y="230" width="176" height="5" fill="#1a1a2e"/>
+      <rect x="20" y="350" width="176" height="5" fill="#1a1a2e"/>
+
+      <!-- ---- DOORS (openings) ---- -->
+      <!-- Main entry door bottom center -->
+      <rect x="238" y="553" width="60" height="7" fill="#f0e8d8"/>
+      <path d="M238,553 Q268,523 298,553" fill="none" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="268" y="548" text-anchor="middle" font-size="8" fill="#c00">ورودی</text>
+
+      <!-- Door to guest room -->
+      <rect x="196" y="55" width="5" height="40" fill="#f0e8d8"/>
+      <path d="M201,55 Q241,55 241,95" fill="none" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="3,2"/>
+
+      <!-- Door to kitchen -->
+      <rect x="196" y="260" width="5" height="35" fill="#f0e8d8"/>
+      <path d="M201,260 Q236,260 236,295" fill="none" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="3,2"/>
+
+      <!-- ---- STAIRCASE TOP LEFT ---- -->
+      <rect x="20" y="0" width="176" height="116" fill="#e2ddd5" stroke="#888" stroke-width="1"/>
+      <line x1="30" y1="20" x2="186" y2="20" stroke="#999" stroke-width="1"/>
+      <line x1="30" y1="36" x2="186" y2="36" stroke="#999" stroke-width="1"/>
+      <line x1="30" y1="52" x2="186" y2="52" stroke="#999" stroke-width="1"/>
+      <line x1="30" y1="68" x2="186" y2="68" stroke="#999" stroke-width="1"/>
+      <line x1="30" y1="84" x2="186" y2="84" stroke="#999" stroke-width="1"/>
+      <line x1="30" y1="100" x2="186" y2="100" stroke="#999" stroke-width="1"/>
+      <text x="103" y="112" text-anchor="middle" font-size="9" fill="#555">پله — 4.21×2.77م</text>
+
+      <!-- ---- GUEST ROOM top-center ---- -->
+      <rect x="202" y="0" width="178" height="116" fill="#fff9f0" stroke="#888" stroke-width="1"/>
+      <text x="291" y="45" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">اتاق مهمان</text>
+      <text x="291" y="57" text-anchor="middle" font-size="8" fill="#888">4.51×2.77م</text>
+      <!-- Single bed 1.2×2.0m = 24×40px -->
+      <rect x="240" y="12" width="24" height="40" fill="#d4c5b0" stroke="#999" stroke-width="1" rx="2"/>
+      <ellipse cx="252" cy="18" rx="10" ry="8" fill="#c0ae95"/>
+      <!-- Nightstand -->
+      <rect x="230" y="12" width="10" height="12" fill="#c8b89a" stroke="#999" stroke-width="0.5"/>
+      <rect x="264" y="12" width="10" height="12" fill="#c8b89a" stroke="#999" stroke-width="0.5"/>
+
+      <!-- ---- BATHROOM top-right ---- -->
+      <rect x="386" y="0" width="134" height="60" fill="#e0ecf8" stroke="#888" stroke-width="1"/>
+      <text x="453" y="28" text-anchor="middle" font-size="9" fill="#333">حمام 2.52×1م</text>
+      <rect x="396" y="8" width="50" height="28" fill="#c0d8f0" stroke="#999" stroke-width="1" rx="4"/>
+      <text x="421" y="25" text-anchor="middle" font-size="7" fill="#555">وان</text>
+
+      <!-- TOILET top-right -->
+      <rect x="386" y="66" width="134" height="50" fill="#e0ecf8" stroke="#888" stroke-width="1"/>
+      <text x="453" y="92" text-anchor="middle" font-size="9" fill="#333">توالت 1×1م</text>
+      <ellipse cx="453" cy="98" rx="14" ry="10" fill="#c0d8f0" stroke="#999" stroke-width="1"/>
+
+      <!-- ---- KITCHEN SERVICE (کتیف) ---- -->
+      <rect x="20" y="122" width="176" height="108" fill="#fff3e0" stroke="#888" stroke-width="1"/>
+      <text x="108" y="165" text-anchor="middle" font-size="9" font-weight="bold" fill="#333">آشپزخانه سرویس</text>
+      <text x="108" y="177" text-anchor="middle" font-size="8" fill="#888">4.21×2.56م</text>
+      <!-- Counter L-shape -->
+      <rect x="28" y="130" width="160" height="14" fill="#d4b896" stroke="#999" stroke-width="1"/>
+      <rect x="28" y="130" width="14" height="80" fill="#d4b896" stroke="#999" stroke-width="1"/>
+
+      <!-- ---- MAIN KITCHEN (آشپزخانه) ---- -->
+      <rect x="20" y="235" width="176" height="115" fill="#fff3e0" stroke="#888" stroke-width="1"/>
+      <text x="108" y="285" text-anchor="middle" font-size="9" font-weight="bold" fill="#333">آشپزخانه اصلی</text>
+      <text x="108" y="297" text-anchor="middle" font-size="8" fill="#888">4.21×2.95م</text>
+      <!-- Island 1.2×0.8m = 24×16px -->
+      <rect x="82" y="270" width="55" height="28" fill="#e8d4b8" stroke="#999" stroke-width="1" rx="2"/>
+      <text x="109" y="288" text-anchor="middle" font-size="7" fill="#666">آیلند</text>
+      <!-- Counter top -->
+      <rect x="28" y="243" width="160" height="12" fill="#d4b896" stroke="#999" stroke-width="1"/>
+
+      <!-- ---- SERVICE AREA bottom-left ---- -->
+      <rect x="20" y="355" width="176" height="205" fill="#f5f0ea" stroke="#888" stroke-width="1"/>
+      <text x="108" y="430" text-anchor="middle" font-size="9" fill="#666">سرویس / انبار</text>
+      <!-- Laundry machine -->
+      <circle cx="60" cy="400" r="20" fill="#ddd" stroke="#999" stroke-width="1"/>
+      <circle cx="60" cy="400" r="14" fill="#ccc" stroke="#aaa" stroke-width="0.5"/>
+
+      <!-- ============================== -->
+      <!-- LIVING ROOM (پذیرایی) RIGHT ZONE -->
+      <!-- ~6.5m × 8m = 130×160px -->
+      <!-- ============================== -->
+      <rect x="202" y="122" width="318" height="438" fill="#fffcf5" stroke="#888" stroke-width="1"/>
+      <text x="361" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">پذیرایی</text>
+      <text x="361" y="170" text-anchor="middle" font-size="9" fill="#888">6.44×8.84م</text>
+
+      <!-- ===== TV WALL (روبروی ورودی، دیوار شمال) ===== -->
+      <!-- TV unit 2.4m = 48px wide, 0.5m=10px deep, centered on wall -->
+      <rect x="260" y="128" width="100" height="14" fill="#3a3a3a" stroke="#222" stroke-width="1" rx="2"/>
+      <!-- TV screen -->
+      <rect x="272" y="130" width="76" height="10" fill="#1a1a1a" stroke="#444" stroke-width="0.5" rx="1"/>
+      <text x="310" y="152" text-anchor="middle" font-size="8" fill="#555">کنسول TV — 2.4م</text>
+
+      <!-- ===== L-SHAPED SOFA ===== -->
+      <!-- Main sofa: 3.0m×0.9m = 60×18px -->
+      <!-- Position: facing TV, offset right -->
+      <!-- Main piece along east wall: 2.8m×0.9m -->
+      <rect x="430" y="220" width="18" height="120" fill="#b8a898" stroke="#8a7868" stroke-width="1.5" rx="3"/>
+      <!-- Return piece: 2.0m×0.9m -->
+      <rect x="312" y="322" width="136" height="18" fill="#b8a898" stroke="#8a7868" stroke-width="1.5" rx="3"/>
+      <!-- Corner connector -->
+      <rect x="430" y="322" width="18" height="18" fill="#a89888" stroke="#8a7868" stroke-width="1.5"/>
+      <!-- Backrest lines -->
+      <rect x="432" y="222" width="14" height="118" fill="#a89888" rx="2"/>
+      <rect x="314" y="324" width="132" height="14" fill="#a89888" rx="2"/>
+      <!-- Seat cushions marks -->
+      <line x1="432" y1="262" x2="446" y2="262" stroke="#8a7868" stroke-width="0.5"/>
+      <line x1="432" y1="302" x2="446" y2="302" stroke="#8a7868" stroke-width="0.5"/>
+      <line x1="352" y1="324" x2="352" y2="338" stroke="#8a7868" stroke-width="0.5"/>
+      <line x1="392" y1="324" x2="392" y2="338" stroke="#8a7868" stroke-width="0.5"/>
+      <text x="390" y="360" text-anchor="middle" font-size="8" fill="#6a5a4a">مبل L | 3×0.9م</text>
+
+      <!-- ===== COFFEE TABLE 1.2×0.6m = 24×12px ===== -->
+      <rect x="352" y="248" width="60" height="48" fill="#c8b090" stroke="#a08060" stroke-width="1.5" rx="3"/>
+      <text x="382" y="277" text-anchor="middle" font-size="7" fill="#6a5040">میز جلو</text>
+      <text x="382" y="287" text-anchor="middle" font-size="7" fill="#6a5040">1.2×0.6م</text>
+
+      <!-- ===== ARMCHAIR ===== -->
+      <rect x="230" y="240" width="34" height="34" fill="#c4b4a4" stroke="#a89888" stroke-width="1.5" rx="3"/>
+      <rect x="232" y="242" width="6" height="30" fill="#b4a494" rx="1"/>
+      <rect x="232" y="242" width="28" height="6" fill="#b4a494" rx="1"/>
+      <text x="247" y="292" text-anchor="middle" font-size="7" fill="#6a5a4a">صندلی راحتی</text>
+
+      <!-- ===== SIDE TABLE ===== -->
+      <circle cx="222" cy="230" r="8" fill="#c8a870" stroke="#a08040" stroke-width="1"/>
+      <text x="222" y="256" text-anchor="middle" font-size="7" fill="#888">میز کنار</text>
+
+      <!-- ===== FLOOR LAMP ===== -->
+      <circle cx="460" cy="215" r="5" fill="#f0d870" stroke="#c0a830" stroke-width="1"/>
+      <line x1="460" y1="220" x2="460" y2="240" stroke="#c0a830" stroke-width="1.5"/>
+      <text x="470" y="228" font-size="7" fill="#888">آباژور</text>
+
+      <!-- ===== DINING AREA (میز ناهار خوری) ===== -->
+      <!-- Near kitchen opening, 6-seat dining: 1.6×0.9m = 32×18px -->
+      <rect x="215" y="395" width="70" height="50" fill="#d4b890" stroke="#a08860" stroke-width="1.5" rx="3"/>
+      <text x="250" y="420" text-anchor="middle" font-size="8" fill="#5a4030">میز ناهار</text>
+      <text x="250" y="432" text-anchor="middle" font-size="7" fill="#5a4030">6 نفره</text>
+      <!-- Chairs around table (simple squares) -->
+      <rect x="225" y="389" width="16" height="6" fill="#c4a880" stroke="#a08860" stroke-width="0.5" rx="1"/>
+      <rect x="249" y="389" width="16" height="6" fill="#c4a880" stroke="#a08860" stroke-width="0.5" rx="1"/>
+      <rect x="225" y="445" width="16" height="6" fill="#c4a880" stroke="#a08860" stroke-width="0.5" rx="1"/>
+      <rect x="249" y="445" width="16" height="6" fill="#c4a880" stroke="#a08860" stroke-width="0.5" rx="1"/>
+      <rect x="209" y="400" width="6" height="14" fill="#c4a880" stroke="#a08860" stroke-width="0.5" rx="1"/>
+      <rect x="285" y="400" width="6" height="14" fill="#c4a880" stroke="#a08860" stroke-width="0.5" rx="1"/>
+
+      <!-- ===== SPIRAL STAIRCASE ===== -->
+      <circle cx="456" cy="420" r="50" fill="#e8e2d8" stroke="#1a1a2e" stroke-width="2"/>
+      <circle cx="456" cy="420" r="8" fill="#fff" stroke="#888" stroke-width="1"/>
+      <path d="M456,420 L506,420" stroke="#888" stroke-width="1.5"/>
+      <path d="M456,420 L481,377" stroke="#888" stroke-width="1.5"/>
+      <path d="M456,420 L431,377" stroke="#888" stroke-width="1.5"/>
+      <path d="M456,420 L406,420" stroke="#888" stroke-width="1.5"/>
+      <path d="M456,420 L431,463" stroke="#888" stroke-width="1.5"/>
+      <text x="456" y="485" text-anchor="middle" font-size="9" fill="#555">راه‌پله گرد</text>
+
+      <!-- ===== CONSOLE / ENTRY TABLE ===== -->
+      <rect x="202" y="122" width="14" height="50" fill="#c8b090" stroke="#a08060" stroke-width="1" rx="2"/>
+      <text x="218" y="145" font-size="7" fill="#888">کنسول</text>
+      <text x="218" y="155" font-size="7" fill="#888">ورودی</text>
+
+      <!-- ===== RUG (فرش) ===== -->
+      <rect x="305" y="235" width="140" height="110" fill="none" stroke="#8a6a50" stroke-width="2" stroke-dasharray="4,3" rx="5"/>
+      <text x="375" y="300" text-anchor="middle" font-size="7" fill="#8a6a50">فرش 2.8×2.2م</text>
+
+      <!-- ===== CAMERA POSITIONS ===== -->
+      <!-- CAM A: Entry view -->
+      <g transform="translate(268,545)">
+        <polygon points="0,-10 -8,8 8,8" fill="#e53935" stroke="#b00" stroke-width="1"/>
+        <text x="0" y="20" text-anchor="middle" font-size="9" font-weight="bold" fill="#e53935">📷 A</text>
+        <line x1="0" y1="-10" x2="0" y2="-80" stroke="#e53935" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- FOV cone -->
+        <line x1="0" y1="-10" x2="-60" y2="-90" stroke="#e53935" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.6"/>
+        <line x1="0" y1="-10" x2="60" y2="-90" stroke="#e53935" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.6"/>
+      </g>
+
+      <!-- CAM B: From sofa looking at TV -->
+      <g transform="translate(380,310)">
+        <polygon points="0,-10 -8,8 8,8" fill="#1565c0" stroke="#0a3080" stroke-width="1" transform="rotate(-180)"/>
+        <text x="0" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#1565c0">📷 B</text>
+      </g>
+
+      <!-- CAM C: From entry toward dining + spiral stair -->
+      <g transform="translate(210,480)">
+        <polygon points="0,-10 -8,8 8,8" fill="#2e7d32" stroke="#1a5020" stroke-width="1" transform="rotate(90)"/>
+        <text x="15" y="5" font-size="9" font-weight="bold" fill="#2e7d32">📷 C</text>
+      </g>
+
+    </g><!-- end living room -->
+
+    <!-- DIMENSION ANNOTATIONS -->
+    <!-- Width: 500px = 11.98m... adjusted: 500px = 12m, each 10px ≈ 0.24m -->
+    <!-- Actually I should note: 500px represents 11.98m: 1px ≈ 0.024m, or 20px = 0.48m ≈ 0.5m -->
+    <text x="270" y="600" text-anchor="middle" font-size="10" fill="#1a1a2e">← 11.98 متر →</text>
+    <text x="-50" y="300" text-anchor="middle" font-size="10" fill="#1a1a2e" transform="rotate(-90,-50,300)">← 13.35 متر →</text>
+
+    <!-- North arrow -->
+    <g transform="translate(530,600)">
+      <circle cx="0" cy="0" r="15" fill="none" stroke="#1a1a2e" stroke-width="1"/>
+      <polygon points="0,-14 -6,8 0,4 6,8" fill="#1a1a2e"/>
+      <text x="0" y="28" text-anchor="middle" font-size="9" fill="#1a1a2e">شمال</text>
+    </g>
+
+  </g><!-- end g translate 55,100 -->
+
+  <!-- ======================================================= -->
+  <!-- SECTION 2: CAMERA VIEWS & AI PROMPTS -->
+  <!-- ======================================================= -->
+  <rect x="0" y="760" width="1100" height="28" fill="#2c3e50"/>
+  <text x="550" y="779" text-anchor="middle" font-size="13" font-weight="bold" fill="#e8d5a3" direction="rtl">برش‌های دوربین + پرامپت هوش مصنوعی</text>
+
+  <!-- ---- CAMERA A ---- -->
+  <g transform="translate(30, 800)">
+    <rect x="0" y="0" width="320" height="200" fill="#1a1a1a" rx="4" stroke="#e53935" stroke-width="2"/>
+    <!-- Camera frame lines -->
+    <line x1="10" y1="10" x2="30" y2="10" stroke="#e53935" stroke-width="1.5"/>
+    <line x1="10" y1="10" x2="10" y2="30" stroke="#e53935" stroke-width="1.5"/>
+    <line x1="310" y1="10" x2="290" y2="10" stroke="#e53935" stroke-width="1.5"/>
+    <line x1="310" y1="10" x2="310" y2="30" stroke="#e53935" stroke-width="1.5"/>
+    <line x1="10" y1="190" x2="30" y2="190" stroke="#e53935" stroke-width="1.5"/>
+    <line x1="10" y1="190" x2="10" y2="170" stroke="#e53935" stroke-width="1.5"/>
+    <line x1="310" y1="190" x2="290" y2="190" stroke="#e53935" stroke-width="1.5"/>
+    <line x1="310" y1="190" x2="310" y2="170" stroke="#e53935" stroke-width="1.5"/>
+    <!-- Scene sketch -->
+    <!-- Floor perspective lines -->
+    <line x1="160" y1="120" x2="20" y2="190" stroke="#3a3a3a" stroke-width="0.5"/>
+    <line x1="160" y1="120" x2="300" y2="190" stroke="#3a3a3a" stroke-width="0.5"/>
+    <line x1="160" y1="120" x2="20" y2="60" stroke="#3a3a3a" stroke-width="0.5"/>
+    <line x1="160" y1="120" x2="300" y2="60" stroke="#3a3a3a" stroke-width="0.5"/>
+    <!-- Wall back -->
+    <rect x="60" y="50" width="200" height="120" fill="#2a2820" stroke="#4a4840" stroke-width="0.5"/>
+    <!-- TV console -->
+    <rect x="90" y="130" width="140" height="18" fill="#3a3a3a"/>
+    <rect x="100" y="110" width="120" height="20" fill="#111"/>
+    <!-- Sofa suggestion -->
+    <rect x="180" y="145" width="15" height="35" fill="#4a4038"/>
+    <!-- Lamp -->
+    <ellipse cx="80" cy="100" rx="8" ry="5" fill="#f0d030" opacity="0.6"/>
+    <!-- Console entry right -->
+    <rect x="50" y="140" width="10" height="40" fill="#5a4030"/>
+    <!-- Label -->
+    <text x="160" y="195" text-anchor="middle" font-size="9" fill="#e53935">📷 دوربین A — زاویه ورودی</text>
+    <!-- Horizon line -->
+    <line x1="10" y1="120" x2="310" y2="120" stroke="#555" stroke-width="0.5" stroke-dasharray="2,3"/>
+    <text x="315" y="123" font-size="7" fill="#555">EL</text>
+  </g>
+
+  <!-- Camera A Prompt Box -->
+  <g transform="translate(30, 1010)">
+    <rect x="0" y="0" width="320" height="115" fill="#fff8f0" stroke="#e53935" stroke-width="1.5" rx="3"/>
+    <rect x="0" y="0" width="320" height="22" fill="#e53935" rx="3"/>
+    <text x="10" y="15" font-size="10" font-weight="bold" fill="#fff">📷 A — پرامپت AI Image (دقیق)</text>
+    <text x="10" y="38" font-size="8.5" fill="#333" direction="ltr" xml:space="preserve">Interior photography, luxury modern Iranian apartment,</text>
+    <text x="10" y="52" font-size="8.5" fill="#333" direction="ltr">entrance view looking straight ahead into living room,</text>
+    <text x="10" y="66" font-size="8.5" fill="#333" direction="ltr">eye level 1.65m, 24mm wide lens, warm oak parquet floor,</text>
+    <text x="10" y="80" font-size="8.5" fill="#333" direction="ltr">floating TV console 2.4m walnut wood, 75" black TV,</text>
+    <text x="10" y="94" font-size="8.5" fill="#333" direction="ltr">sage green accent wall behind TV, warm ambient lighting,</text>
+    <text x="10" y="108" font-size="8.5" fill="#333" direction="ltr">4K photorealistic render, 16:9, depth of field</text>
+  </g>
+
+  <!-- ---- CAMERA B ---- -->
+  <g transform="translate(390, 800)">
+    <rect x="0" y="0" width="320" height="200" fill="#1a1a1a" rx="4" stroke="#1565c0" stroke-width="2"/>
+    <line x1="10" y1="10" x2="30" y2="10" stroke="#1565c0" stroke-width="1.5"/>
+    <line x1="10" y1="10" x2="10" y2="30" stroke="#1565c0" stroke-width="1.5"/>
+    <line x1="310" y1="10" x2="290" y2="10" stroke="#1565c0" stroke-width="1.5"/>
+    <line x1="310" y1="10" x2="310" y2="30" stroke="#1565c0" stroke-width="1.5"/>
+    <line x1="10" y1="190" x2="30" y2="190" stroke="#1565c0" stroke-width="1.5"/>
+    <line x1="10" y1="190" x2="10" y2="170" stroke="#1565c0" stroke-width="1.5"/>
+    <line x1="310" y1="190" x2="290" y2="190" stroke="#1565c0" stroke-width="1.5"/>
+    <line x1="310" y1="190" x2="310" y2="170" stroke="#1565c0" stroke-width="1.5"/>
+    <!-- Scene: from sofa looking at TV wall -->
+    <rect x="10" y="40" width="300" height="120" fill="#252218"/>
+    <!-- Sage accent wall behind TV -->
+    <rect x="80" y="45" width="160" height="90" fill="#4a5a48"/>
+    <!-- TV unit -->
+    <rect x="100" y="115" width="120" height="14" fill="#2a2018"/>
+    <rect x="110" y="90" width="100" height="24" fill="#0a0a0a"/>
+    <!-- Floating shelves above -->
+    <rect x="115" y="70" width="90" height="6" fill="#3a2a18"/>
+    <!-- Rug edge in front -->
+    <rect x="60" y="155" width="200" height="8" fill="#8a6a50" opacity="0.6"/>
+    <!-- Floor reflection -->
+    <rect x="10" y="160" width="300" height="30" fill="#1e1a14" opacity="0.8"/>
+    <text x="160" y="195" text-anchor="middle" font-size="9" fill="#1565c0">📷 دوربین B — روبرو TV از مبل</text>
+    <line x1="10" y1="120" x2="310" y2="120" stroke="#555" stroke-width="0.5" stroke-dasharray="2,3"/>
+  </g>
+
+  <!-- Camera B Prompt Box -->
+  <g transform="translate(390, 1010)">
+    <rect x="0" y="0" width="320" height="115" fill="#f0f4ff" stroke="#1565c0" stroke-width="1.5" rx="3"/>
+    <rect x="0" y="0" width="320" height="22" fill="#1565c0" rx="3"/>
+    <text x="10" y="15" font-size="10" font-weight="bold" fill="#fff">📷 B — پرامپت AI Image (دقیق)</text>
+    <text x="10" y="38" font-size="8.5" fill="#333" direction="ltr">Interior shot from seated position (0.45m height),</text>
+    <text x="10" y="52" font-size="8.5" fill="#333" direction="ltr">looking at TV feature wall, sage green plaster wall,</text>
+    <text x="10" y="66" font-size="8.5" fill="#333" direction="ltr">2.4m floating walnut console, Samsung 75" QLED TV,</text>
+    <text x="10" y="80" font-size="8.5" fill="#333" direction="ltr">beige L-shaped linen sofa foreground, 1.2x0.6m</text>
+    <text x="10" y="94" font-size="8.5" fill="#333" direction="ltr">travertine coffee table, warm recessed ceiling lights,</text>
+    <text x="10" y="108" font-size="8.5" fill="#333" direction="ltr">Persian geometric rug 2.8x2.2m, photorealistic 4K</text>
+  </g>
+
+  <!-- ---- CAMERA C ---- -->
+  <g transform="translate(750, 800)">
+    <rect x="0" y="0" width="320" height="200" fill="#1a1a1a" rx="4" stroke="#2e7d32" stroke-width="2"/>
+    <line x1="10" y1="10" x2="30" y2="10" stroke="#2e7d32" stroke-width="1.5"/>
+    <line x1="10" y1="10" x2="10" y2="30" stroke="#2e7d32" stroke-width="1.5"/>
+    <line x1="310" y1="10" x2="290" y2="10" stroke="#2e7d32" stroke-width="1.5"/>
+    <line x1="310" y1="10" x2="310" y2="30" stroke="#2e7d32" stroke-width="1.5"/>
+    <line x1="10" y1="190" x2="30" y2="190" stroke="#2e7d32" stroke-width="1.5"/>
+    <line x1="10" y1="190" x2="10" y2="170" stroke="#2e7d32" stroke-width="1.5"/>
+    <line x1="310" y1="190" x2="290" y2="190" stroke="#2e7d32" stroke-width="1.5"/>
+    <line x1="310" y1="190" x2="310" y2="170" stroke="#2e7d32" stroke-width="1.5"/>
+    <!-- Scene: spiral staircase + dining -->
+    <rect x="10" y="40" width="300" height="120" fill="#201e18"/>
+    <!-- Staircase circle suggestion -->
+    <circle cx="230" cy="120" r="55" fill="#2a2820" stroke="#4a4030" stroke-width="2"/>
+    <circle cx="230" cy="120" r="8" fill="#3a3020"/>
+    <!-- Stair steps radiating -->
+    <line x1="230" y1="120" x2="285" y2="120" stroke="#6a5a40" stroke-width="1.5"/>
+    <line x1="230" y1="120" x2="258" y2="72" stroke="#6a5a40" stroke-width="1.5"/>
+    <line x1="230" y1="120" x2="202" y2="72" stroke="#6a5a40" stroke-width="1.5"/>
+    <!-- Dining table left -->
+    <rect x="30" y="110" width="80" height="50" fill="#2a1e10"/>
+    <rect x="40" y="104" width="16" height="6" fill="#352510"/>
+    <rect x="64" y="104" width="16" height="6" fill="#352510"/>
+    <!-- Kitchen opening/island glimpse -->
+    <rect x="25" y="55" width="60" height="50" fill="#252010" opacity="0.7"/>
+    <!-- Floor -->
+    <rect x="10" y="160" width="300" height="30" fill="#1a1510"/>
+    <text x="160" y="195" text-anchor="middle" font-size="9" fill="#2e7d32">📷 دوربین C — راه‌پله گرد + ناهارخوری</text>
+    <line x1="10" y1="120" x2="310" y2="120" stroke="#555" stroke-width="0.5" stroke-dasharray="2,3"/>
+  </g>
+
+  <!-- Camera C Prompt Box -->
+  <g transform="translate(750, 1010)">
+    <rect x="0" y="0" width="320" height="115" fill="#f0fff2" stroke="#2e7d32" stroke-width="1.5" rx="3"/>
+    <rect x="0" y="0" width="320" height="22" fill="#2e7d32" rx="3"/>
+    <text x="10" y="15" font-size="10" font-weight="bold" fill="#fff">📷 C — پرامپت AI Image (دقیق)</text>
+    <text x="10" y="38" font-size="8.5" fill="#333" direction="ltr">Interior architectural photography, eye level 1.65m,</text>
+    <text x="10" y="52" font-size="8.5" fill="#333" direction="ltr">curved iron spiral staircase focal point right side,</text>
+    <text x="10" y="66" font-size="8.5" fill="#333" direction="ltr">6-seat oak dining table with beige linen chairs left,</text>
+    <text x="10" y="80" font-size="8.5" fill="#333" direction="ltr">open kitchen glimpse background, pendant cluster light</text>
+    <text x="10" y="94" font-size="8.5" fill="#333" direction="ltr">above dining table, warm oak parquet floor, white walls,</text>
+    <text x="10" y="108" font-size="8.5" fill="#333" direction="ltr">natural light from right, 4K photorealistic render</text>
+  </g>
+
+  <!-- ======================================================= -->
+  <!-- SECTION 3: MATERIALS / DIGIKALA LIST -->
+  <!-- ======================================================= -->
+  <rect x="0" y="1145" width="1100" height="28" fill="#795548"/>
+  <text x="550" y="1164" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff3e0" direction="rtl">لیست متریال — قابل تهیه از دیجیکالا</text>
+
+  <!-- Material swatches + info -->
+  <g transform="translate(30, 1185)">
+
+    <!-- ITEM 1: Parquet floor -->
+    <rect x="0" y="0" width="50" height="50" fill="#c8a06a" rx="3"/>
+    <line x1="0" y1="16" x2="50" y2="16" stroke="#a07848" stroke-width="0.8"/>
+    <line x1="0" y1="33" x2="50" y2="33" stroke="#a07848" stroke-width="0.8"/>
+    <line x1="25" y1="0" x2="25" y2="16" stroke="#a07848" stroke-width="0.8"/>
+    <line x1="10" y1="16" x2="10" y2="33" stroke="#a07848" stroke-width="0.8"/>
+    <line x1="38" y1="33" x2="38" y2="50" stroke="#a07848" stroke-width="0.8"/>
+    <text x="55" y="14" font-size="10" font-weight="bold" fill="#333" direction="rtl">کفپوش لمینت بلژیکی — رنگ بلوط روشن</text>
+    <text x="55" y="28" font-size="9" fill="#555" direction="ltr">کد: AC3 / ضخامت 8mm / روکش مات</text>
+    <text x="55" y="42" font-size="9" fill="#888" direction="rtl">برند: Pergo یا Quick-Step | قیمت تقریبی: ۱۸۰-۲۵۰ هزار تومان/م²</text>
+
+    <!-- ITEM 2: Sofa fabric -->
+    <rect x="0" y="60" width="50" height="50" fill="#b8a898" rx="3"/>
+    <!-- fabric texture dots -->
+    <circle cx="10" cy="70" r="2" fill="#a89888" opacity="0.5"/>
+    <circle cx="20" cy="75" r="2" fill="#a89888" opacity="0.5"/>
+    <circle cx="35" cy="68" r="2" fill="#a89888" opacity="0.5"/>
+    <circle cx="42" cy="80" r="2" fill="#a89888" opacity="0.5"/>
+    <circle cx="15" cy="90" r="2" fill="#a89888" opacity="0.5"/>
+    <circle cx="30" cy="98" r="2" fill="#a89888" opacity="0.5"/>
+    <text x="55" y="74" font-size="10" font-weight="bold" fill="#333" direction="rtl">مبل ال‌شکل — پارچه کتانی بژ</text>
+    <text x="55" y="88" font-size="9" fill="#555" direction="ltr">3m×0.9m + return 2m | high density foam D30</text>
+    <text x="55" y="102" font-size="9" fill="#888" direction="rtl">برند: آرکا / چرمیران | جستجو: مبل ال شکل بژ دیجیکالا</text>
+
+    <!-- ITEM 3: TV Console walnut -->
+    <rect x="0" y="120" width="50" height="50" fill="#5a3a1a" rx="3"/>
+    <line x1="0" y1="130" x2="50" y2="130" stroke="#3a2010" stroke-width="0.5"/>
+    <line x1="0" y1="148" x2="50" y2="148" stroke="#3a2010" stroke-width="0.5"/>
+    <line x1="25" y1="120" x2="25" y2="170" stroke="#3a2010" stroke-width="0.5"/>
+    <text x="55" y="134" font-size="10" font-weight="bold" fill="#333" direction="rtl">کنسول TV معلق — چوب گردو (walnut)</text>
+    <text x="55" y="148" font-size="9" fill="#555" direction="ltr">طول ۲.۴م × عمق ۴۰cm × ارتفاع ۴۵cm | دیوارکوب</text>
+    <text x="55" y="162" font-size="9" fill="#888" direction="rtl">جستجو: میز TV معلق ۲۴۰ دیجیکالا | ۲-۴ میلیون</text>
+
+    <!-- ITEM 4: Coffee table travertine -->
+    <rect x="0" y="180" width="50" height="50" fill="#d4c8b8" rx="3"/>
+    <!-- travertine texture -->
+    <path d="M5,190 Q15,188 25,195 Q35,200 48,192" fill="none" stroke="#c0b0a0" stroke-width="0.8"/>
+    <path d="M3,205 Q18,202 30,210 Q42,215 50,208" fill="none" stroke="#c0b0a0" stroke-width="0.8"/>
+    <path d="M8,220 Q20,218 35,222 Q44,226 50,220" fill="none" stroke="#c0b0a0" stroke-width="0.8"/>
+    <text x="55" y="194" font-size="10" font-weight="bold" fill="#333" direction="rtl">میز جلو مبل — سنگ تراورتن / سرامیک مشابه</text>
+    <text x="55" y="208" font-size="9" fill="#555" direction="ltr">1.2m×0.6m×0.4m | گرد یا مستطیل با پایه فلزی</text>
+    <text x="55" y="222" font-size="9" fill="#888" direction="rtl">جستجو: میز جلومبلی سنگ دیجیکالا | ۱.۵-۳ میلیون</text>
+
+    <!-- ITEM 5: Sage green paint -->
+    <rect x="0" y="240" width="50" height="50" fill="#7a9a78" rx="3"/>
+    <text x="55" y="254" font-size="10" font-weight="bold" fill="#333" direction="rtl">رنگ دیوار آکسان — سبز مِی (Sage Green)</text>
+    <text x="55" y="268" font-size="9" fill="#555" direction="ltr">RAL 6021 / Pantone 7494C | رنگ پلاستیک مات</text>
+    <text x="55" y="282" font-size="9" fill="#888" direction="rtl">برند: ایران‌زمین / جوتان | جستجو: رنگ دیوار سبز سیج</text>
+
+    <!-- ITEM 6: Persian rug -->
+    <rect x="0" y="300" width="50" height="50" rx="3" fill="#8a5a38"/>
+    <!-- rug pattern suggestion -->
+    <rect x="5" y="305" width="40" height="40" fill="none" stroke="#c09060" stroke-width="1"/>
+    <rect x="10" y="310" width="30" height="30" fill="none" stroke="#f0c080" stroke-width="0.5"/>
+    <circle cx="25" cy="325" r="8" fill="none" stroke="#e0a060" stroke-width="0.8"/>
+    <text x="55" y="314" font-size="10" font-weight="bold" fill="#333" direction="rtl">فرش هندسی مدرن — ۲.۸×۲.۲ متر</text>
+    <text x="55" y="328" font-size="9" fill="#555" direction="ltr">وبافت ماشینی / رنگ: ترکیب کرم و کاراملی</text>
+    <text x="55" y="342" font-size="9" fill="#888" direction="rtl">جستجو: فرش مدرن هندسی ۹ متری دیجیکالا | ۲-۵ میلیون</text>
+
+    <!-- ITEM 7: Pendant light dining -->
+    <circle cx="25" cy="385" r="20" fill="#f0d080" stroke="#c0a030" stroke-width="2"/>
+    <circle cx="25" cy="385" r="12" fill="#e8b830" stroke="#b09020" stroke-width="1"/>
+    <line x1="25" y1="365" x2="25" y2="355" stroke="#c0a030" stroke-width="2"/>
+    <text x="55" y="374" font-size="10" font-weight="bold" fill="#333" direction="rtl">چراغ آویز خوشه‌ای — بالای میز ناهار</text>
+    <text x="55" y="388" font-size="9" fill="#555" direction="ltr">3× E27 pendant cluster | ارتفاع نصب: ۷۰cm بالای میز</text>
+    <text x="55" y="402" font-size="9" fill="#888" direction="rtl">جستجو: لوستر آویز خوشه ای مدرن دیجیکالا | ۸۰۰-۲۰۰۰ هزار</text>
+
+    <!-- ITEM 8: Floor lamp -->
+    <line x1="25" y1="430" x2="25" y2="465" stroke="#c0a030" stroke-width="3"/>
+    <ellipse cx="25" cy="430" rx="12" ry="7" fill="#f0d878" stroke="#c0a030" stroke-width="1.5"/>
+    <ellipse cx="25" cy="465" rx="10" ry="4" fill="#8a6a20" stroke="#6a4a10" stroke-width="1"/>
+    <text x="55" y="440" font-size="10" font-weight="bold" fill="#333" direction="rtl">آباژور پایه‌دار — کنار مبل</text>
+    <text x="55" y="454" font-size="9" fill="#555" direction="ltr">ارتفاع ۱۵۰-۱۶۰cm | کلاهک کتانی سفید</text>
+    <text x="55" y="468" font-size="9" fill="#888" direction="rtl">جستجو: آباژور پایه‌دار اسکاندیناوی دیجیکالا</text>
+
+  </g>
+
+  <!-- Footer -->
+  <rect x="0" y="1490" width="1100" height="10" fill="#1a1a2e"/>
+  <text x="550" y="1485" text-anchor="middle" font-size="9" fill="#888" direction="rtl">طراحی داخلی دوبلکس — طبقه اول | سبک: مدرن کانتمپوراری گرم | ۱۴۰۵</text>
+
+</svg>
